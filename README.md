@@ -1,86 +1,165 @@
-# Domus
+<div align="center">
 
-> **O seu condominio na palma da sua mão**
+  <img src="./public/domus.svg" alt="Domus" width="96" />
 
-O Domus é uma aplicação web para facilitar a gestão e a comunicação em condomínios. Em um só lugar, síndicos e moradores podem acompanhar avisos, consultar e organizar reservas de áreas comuns e registrar chamados.
+  # Domus
 
-O projeto foi desenvolvido como parte do curso de Análise e Desenvolvimento de Sistemas (ADS) da Unifeso, em 2026.
+  **O seu condomínio na palma da sua mão**
+
+  Plataforma web para comunicação, organização e gestão de condomínios.
+
+  [Visitar projeto](#-como-executar) · [Funcionalidades](#-funcionalidades) · [Tecnologias](#-tecnologias) · [Documentação](#-links-do-projeto)
+
+  ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+  ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+  ![JavaScript](https://img.shields.io/badge/JavaScript-ESM-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+  ![LocalStorage](https://img.shields.io/badge/Storage-LocalStorage-1E4736?style=for-the-badge)
+
+</div>
+
+---
+
+## Sobre o projeto
+
+O **Domus** facilita a rotina de síndicos e moradores reunindo comunicação, reservas e chamados em uma única aplicação.
+
+Desenvolvido como parte do curso de **Análise e Desenvolvimento de Sistemas da UNIFESO**, em 2026.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Comunicação centralizada</h3>
+      Publicação de avisos, comentários e respostas para manter todos informados.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Gestão do condomínio</h3>
+      Administração de moradores, funcionários e áreas comuns em um só lugar.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Acesso organizado</h3>
+      Login por CPF, primeiro acesso e páginas internas protegidas por autenticação.
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Funcionalidades
 
-- **Painel inicial:** resumo dos avisos, reservas e chamados do condomínio.
-- **Avisos:** publicação e consulta de comunicados, com comentários e respostas.
-- **Reservas:** calendário de áreas comuns, consulta da agenda e criação, edição ou cancelamento de reservas.
-- **Chamados:** abertura de solicitações, consulta e acompanhamento por status.
-- **Gestão do condomínio:** gerenciamento de áreas comuns, moradores e funcionários.
-- **Conta e acesso:** cadastro inicial do síndico, primeiro acesso de moradores cadastrados e login por CPF e senha.
-- **Interface responsiva:** páginas adaptadas para diferentes tamanhos de tela.
+| Área | Recursos |
+| --- | --- |
+| **Painel** | Visão geral de avisos, reservas e chamados |
+| **Avisos** | Publicação, consulta, comentários e respostas |
+| **Reservas** | Calendário mensal e semanal, criação, edição e cancelamento |
+| **Chamados** | Abertura de solicitações e acompanhamento por status |
+| **Configurações** | Áreas comuns, moradores e funcionários |
+| **Conta** | Cadastro do síndico, primeiro acesso e login por CPF |
+| **Experiência** | Interface responsiva e suporte a tema claro e escuro |
+
+---
 
 ## Tecnologias
 
-- **React 19** para a interface.
-- **Vite 8** para desenvolvimento local e geração do build.
-- **React Router 7** para navegação e rotas protegidas.
-- **JavaScript (ES modules)** e **CSS Modules** para componentes e estilos.
-- **Phosphor Icons** para ícones.
-- **React Toastify** para notificações.
-- **ScrollReveal** para animações na página inicial.
-- **LocalStorage** do navegador para persistir os dados e a sessão nesta versão.
+| Categoria | Tecnologia |
+| --- | --- |
+| Interface | React 19 |
+| Build e desenvolvimento | Vite 8 |
+| Navegação | React Router 7 |
+| Linguagem | JavaScript ES Modules |
+| Estilização | CSS Modules |
+| Ícones | Phosphor Icons |
+| Notificações | React Toastify |
+| Animações | ScrollReveal |
+| Dados desta versão | LocalStorage do navegador |
+
+---
 
 ## Como executar
 
 ### Pré-requisitos
 
-- Node.js e npm instalados.
+- [Node.js](https://nodejs.org/) instalado
+- npm disponível no terminal
 
-### Instalação e inicialização
-
-Na pasta do projeto, execute:
+### Instalação
 
 ```bash
 npm install
 npm run dev
 ```
 
-O Vite exibirá no terminal o endereço local da aplicação. Abra esse endereço no navegador (normalmente `http://localhost:5173`).
+Após iniciar o servidor, abra o endereço exibido pelo Vite. Por padrão:
 
-### Acessar o sistema
+```text
+http://localhost:5173
+```
 
-1. Abra a aplicação no navegador. A página inicial apresenta o Domus; use a opção de login para acessar o sistema.
-2. Na primeira execução, cadastre o administrador/síndico pela opção **Cadastrar administrador** na tela de login.
-3. Depois de entrar, cadastre moradores em **Configurações > Moradores**.
-4. Os moradores cadastrados podem concluir o primeiro acesso usando o CPF cadastrado e definir uma senha pela opção **Primeiro acesso**.
-5. Após concluir o primeiro acesso, use CPF e senha para entrar.
+### Primeiro acesso
 
-As páginas internas exigem autenticação. A tela de cadastro inicial do administrador só fica disponível enquanto não houver uma conta configurada.
+1. Abra a aplicação e acesse a página inicial.
+2. Clique em **Entrar** e selecione **Cadastrar administrador**.
+3. Cadastre o administrador ou síndico responsável.
+4. Em **Configurações > Moradores**, cadastre os moradores.
+5. Cada morador deverá concluir o **Primeiro acesso** com o CPF cadastrado.
+6. Depois, use CPF e senha para entrar no sistema.
+
+> [!NOTE]
+> O cadastro inicial do administrador fica disponível apenas enquanto não houver uma conta configurada.
+
+---
 
 ## Scripts disponíveis
 
 | Comando | Descrição |
 | --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento do Vite. |
-| `npm run build` | Gera a versão de produção em `dist/`. |
-| `npm run preview` | Serve localmente o build de produção para conferência. |
-| `npm run lint` | Executa o Oxlint no projeto. |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o build de produção em `dist/` |
+| `npm run preview` | Serve o build localmente |
+| `npm run lint` | Executa o Oxlint no projeto |
 
-Para validar o projeto localmente:
+Para uma validação rápida antes de entregar ou publicar:
 
 ```bash
 npm run lint
 npm run build
 ```
 
+---
+
+## Estrutura do projeto
+
+```text
+src/
+├── components/       # Componentes reutilizáveis
+├── context/          # Autenticação e tema
+├── hooks/            # Regras reutilizadas por funcionalidades
+├── lib/              # Banco local e utilitários principais
+├── pages/            # Páginas da aplicação
+├── routes/           # Configuração de rotas
+├── services/         # Serviços de dados
+└── utils/            # Funções auxiliares
+```
+
+---
+
 ## Armazenamento de dados
 
-Nesta versão, os dados do sistema são mantidos no `LocalStorage` do navegador. Isso significa que ficam associados ao navegador e ao dispositivo utilizados; não há sincronização entre dispositivos nem serviço de backend configurado neste projeto. Limpar os dados do navegador pode apagar os cadastros, avisos, reservas e chamados armazenados.
+Nesta versão, os dados são mantidos no **LocalStorage** do navegador. Os registros ficam associados ao navegador e ao dispositivo utilizados.
+
+Não há sincronização entre dispositivos nem backend configurado. Limpar os dados do navegador pode remover cadastros, avisos, reservas e chamados armazenados.
+
+---
 
 ## Links do projeto
 
-**Equipe no Figma:**  
-https://www.figma.com/team_invite/redeem/mQhKWlBjYvv9cELCJaPzS6?t=sLpujcU9LnoyxK9V-21
+- [Equipe no Figma](https://www.figma.com/team_invite/redeem/mQhKWlBjYvv9cELCJaPzS6?t=sLpujcU9LnoyxK9V-21)
+- [Projeto no Figma](https://www.figma.com/design/Dfzm3rlBptxjbDi9nS28Pl/Sem-t%C3%ADtulo?m=auto&t=iO06g24n6XrunfJE-1)
+- [Documentação do projeto](https://docs.google.com/document/d/1jCi9rMox3jwgbEhCucdANcMpP-Yt-eaw9MAjgh7Onkw/edit?usp=sharing)
 
-**Projeto no Figma:**  
-https://www.figma.com/design/Dfzm3rlBptxjbDi9nS28Pl/Sem-t%C3%ADtulo?m=auto&t=iO06g24n6XrunfJE-1
+---
 
-**Documentação do projeto:**  
-https://docs.google.com/document/d/1jCi9rMox3jwgbEhCucdANcMpP-Yt-eaw9MAjgh7Onkw/edit?usp=sharing
+<div align="center">
+
+Desenvolvido com dedicação pela equipe Domus · UNIFESO · 2026
+
+</div>
