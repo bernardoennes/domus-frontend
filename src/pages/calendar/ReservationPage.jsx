@@ -1,10 +1,8 @@
-import { useState } from 'react'
+import AppLayout from '../../components/AppLayout/AppLayout.jsx'
 import DeleteReservationDialog from '../../components/DeleteReservationDialog/DeleteReservationDialog.jsx'
-import Header from '../../components/Header/Header.jsx'
 import NewReservationDrawer from '../../components/NewReservationDrawer/NewReservationDrawer.jsx'
 import PageSubheader from '../../components/PageSubheader/PageSubheader.jsx'
 import ReservationDetails from '../../components/ReservationDetails/ReservationDetails.jsx'
-import Sidebar from '../../components/Sidebar/Sidebar.jsx'
 import CalendarToolbar from '../../components/WeeklyCalendar/CalendarToolbar/CalendarToolbar.jsx'
 import WeeklyCalendar from '../../components/WeeklyCalendar/WeeklyCalendar.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
@@ -17,42 +15,20 @@ export default function ReservationPage() {
   const { user, membership } = useAuth()
   const profile = buildUserProfile(user, membership)
   const canManage = canManageCondominium(membership)
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false)
   const reservations = useReservations({
     organisationId: membership?.organisation_id,
     profile,
     isSyndic: canManage,
   })
   const { areasState, form } = reservations
-  const overlayClass = isSidebarExpanded ? ` ${styles.overlayVisible}` : ''
 
   return (
-    <div className={styles.pageShell}>
-      <Header
-        userName={profile?.name ?? 'Usuário'}
-        accessType={profile?.access_type ?? 'Não definido'}
-        navigationExpanded={isSidebarExpanded}
-        onNavigationToggle={setIsSidebarExpanded}
-      />
-
-      <div className={styles.pageBody}>
-        <button
-          type="button"
-          className={`${styles.pageOverlay}${overlayClass}`}
-          aria-label="Fechar navegação"
-          aria-hidden={!isSidebarExpanded}
-          tabIndex={isSidebarExpanded ? 0 : -1}
-          onClick={() => setIsSidebarExpanded(false)}
-        />
-        <Sidebar
-          expanded={isSidebarExpanded}
-          onExpand={() => setIsSidebarExpanded(true)}
-          onCollapse={() => setIsSidebarExpanded(false)}
-          activeId="reservas"
-          userName={profile?.name ?? 'Usuário'}
-          accessType={profile?.access_type ?? 'Não definido'}
-        />
-
+    <AppLayout
+      activeId="reservas"
+      userName={profile?.name ?? 'Usuário'}
+      accessType={profile?.access_type ?? 'Não definido'}
+      styles={styles}
+      content={(
         <main className={styles.content}>
           <PageSubheader
             className={styles.pageSubheader}
@@ -100,7 +76,8 @@ export default function ReservationPage() {
             </div>
           </div>
         </main>
-      </div>
+      )}
+    >
 
       <NewReservationDrawer {...form.drawerProps} canManageAreas={canManage} />
       <DeleteReservationDialog
@@ -108,6 +85,6 @@ export default function ReservationPage() {
         onCancel={() => reservations.setReservationToDelete(null)}
         onConfirm={reservations.confirmDelete}
       />
-    </div>
+    </AppLayout>
   )
 }

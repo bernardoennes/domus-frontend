@@ -136,11 +136,14 @@
 
 .headingActions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
 }
 
 .searchInput {
+  min-width: 0;
+  width: 220px;
   height: var(--control-height, 40px);
   padding: 0 var(--control-padding-x, 12px);
   border-radius: var(--control-radius, 8px);
@@ -189,11 +192,14 @@
   background-color: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
 }
 
 .tableElement {
   width: 100%;
+  min-width: 760px;
   border-collapse: collapse;
   text-align: left;
   font-size: 13px;
@@ -444,10 +450,10 @@
 
 .overlayLayout {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
   background-color: var(--overlay-bg);
   display: flex;
   align-items: center;
@@ -463,6 +469,9 @@
   border-radius: 12px;
   width: 100%;
   max-width: 480px;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
@@ -529,6 +538,10 @@
   color: var(--text-primary);
 }
 
+.statusSelect {
+  width: 100%;
+}
+
 .detailsActions {
   display: flex;
   justify-content: flex-end;
@@ -551,20 +564,207 @@
   .heading {
     flex-wrap: wrap;
   }
+
+  .tableElement {
+    min-width: 760px;
+  }
 }
 
 @media (max-width: 700px) {
   .content {
-    padding: 0 0 12px;
+    padding: 0 0 12px 14px;
   }
 
-  .subheader {
-    width: 100%;
-    margin-left: 0;
+  .content .subheader {
+    width: calc(100% + 14px);
+    margin-right: 0;
+    margin-left: -14px;
+    padding-left: 16px;
   }
 
   .contentBody {
-    padding: 16px 14px 24px;
+    padding: 16px 14px 24px 0;
+  }
+
+  .heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .headingActions {
+    width: 100%;
+  }
+
+  .headingActions > button,
+  .headingActions > input {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .searchInput {
+    width: auto;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .statusFilter,
+  .periodFilter {
+    width: 100%;
+  }
+
+  .table {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .tableElement {
+    display: block;
+    min-width: 0;
+  }
+
+  .tableElement thead {
+    display: none;
+  }
+
+  .tableElement tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .tableElement tbody tr {
+    display: block;
+  }
+
+  .tableRow {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .ticketCode,
+  .tableCell,
+  .tableActionCell {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .ticketCode::before,
+  .tableCell::before,
+  .tableActionCell::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tableActionCell .editButton {
+    justify-self: start;
+  }
+
+  .tableEmpty {
+    display: block;
+    padding: 20px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .newTicketDialog {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .fieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formButtons {
+    width: 100%;
+  }
+
+  .formButtons > button {
+    flex: 1 1 0;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .ticketDetailsDialog {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 18px;
+  }
+
+  .overlayLayout {
+    align-items: flex-start;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headingActions {
+    gap: 8px;
+  }
+
+  .headingActions > button,
+  .headingActions > input {
+    flex-basis: 100%;
+  }
+
+  .newDialogHeader,
+  .ticketForm {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .formHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .searchInput,
+  .textInput,
+  .textArea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .content {
+    padding-left: 12px;
+  }
+
+  .content .subheader {
+    width: calc(100% + 12px);
+    margin-left: -12px;
+  }
+
+  .contentBody {
+    padding-right: 12px;
   }
 }
 

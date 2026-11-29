@@ -10,10 +10,9 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import Header from '../../components/Header/Header.jsx'
+import AppLayout from '../../components/AppLayout/AppLayout.jsx'
 import PageSubheader from '../../components/PageSubheader/PageSubheader.jsx'
 import Select from '../../components/Select/Select.jsx'
-import Sidebar from '../../components/Sidebar/Sidebar.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import useAnnouncements from '../../hooks/useAnnouncements.js'
 import { canManageCondominium } from '../../utils/permissions.js'
@@ -445,7 +444,6 @@ export default function AnnouncementsPage() {
   const { user, membership } = useAuth()
   const { noticeId } = useParams()
   const navigate = useNavigate()
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false)
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('all')
   const [isPublishOpen, setIsPublishOpen] = useState(false)
@@ -577,33 +575,13 @@ export default function AnnouncementsPage() {
     removeComment(announcement.id, targetId, author.id)
   )
 
-  const overlayClass = isSidebarExpanded ? ` ${styles.overlayVisible}` : ''
-
   return (
-    <div className={styles.pageShell}>
-      <Header
-        userName={author.name}
-        accessType={author.accessType}
-        navigationExpanded={isSidebarExpanded}
-        onNavigationToggle={setIsSidebarExpanded}
-      />
-      <div className={styles.pageBody}>
-        <button
-          type="button"
-          className={`${styles.pageOverlay}${overlayClass}`}
-          aria-label="Fechar navegação"
-          aria-hidden={!isSidebarExpanded}
-          tabIndex={isSidebarExpanded ? 0 : -1}
-          onClick={() => setIsSidebarExpanded(false)}
-        />
-        <Sidebar
-          expanded={isSidebarExpanded}
-          onExpand={() => setIsSidebarExpanded(true)}
-          onCollapse={() => setIsSidebarExpanded(false)}
-          activeId="avisos"
-          userName={author.name}
-          accessType={author.accessType}
-        />
+    <AppLayout
+      activeId="avisos"
+      userName={author.name}
+      accessType={author.accessType}
+      styles={styles}
+      content={(
         <main className={styles.content}>
           {!noticeId && (
             <PageSubheader
@@ -825,7 +803,8 @@ export default function AnnouncementsPage() {
             )}
           </div>
         </main>
-      </div>
+      )}
+    >
       {isPublishOpen && (
         <PublishDialog
           onClose={() => setIsPublishOpen(false)}
@@ -846,6 +825,6 @@ export default function AnnouncementsPage() {
           initialAnnouncement={editingAnnouncement}
         />
       )}
-    </div>
+    </AppLayout>
   )
 }

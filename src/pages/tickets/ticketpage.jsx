@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
 import { MagnifyingGlass, Plus, PencilSimple } from '@phosphor-icons/react'
-import Header from '../../components/Header/Header.jsx'
+import AppLayout from '../../components/AppLayout/AppLayout.jsx'
 import PageSubheader from '../../components/PageSubheader/PageSubheader.jsx'
 import Select from '../../components/Select/Select.jsx'
-import Sidebar from '../../components/Sidebar/Sidebar.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { TICKET_STATUSES, createTicket, fetchTickets, updateTicketStatus } from '../../services/ticketService.js'
 import { canManageTickets } from '../../utils/permissions.js'
@@ -20,7 +19,6 @@ function isWithinPeriod(createdAt, period) {
 }
 
 export default function Tickets() {
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false)
   const { user, membership } = useAuth()
   const organisationId = membership?.organisation_id
 
@@ -133,32 +131,12 @@ export default function Tickets() {
   })
 
   return (
-    <div className={styles.pageShell}>
-      <Header
-        userName={userName}
-        accessType={accessType}
-        navigationExpanded={isSidebarExpanded}
-        onNavigationToggle={setIsSidebarExpanded}
-      />
-
-      <div className={styles.pageBody}>
-        <button
-          type="button"
-          className={`${styles.pageOverlay}${isSidebarExpanded ? ` ${styles.overlayVisible}` : ''}`}
-          aria-label="Fechar navegação"
-          aria-hidden={!isSidebarExpanded}
-          tabIndex={isSidebarExpanded ? 0 : -1}
-          onClick={() => setIsSidebarExpanded(false)}
-        />
-        <Sidebar
-          expanded={isSidebarExpanded}
-          onExpand={() => setIsSidebarExpanded(true)}
-          onCollapse={() => setIsSidebarExpanded(false)}
-          activeId="tickets"
-          userName={userName}
-          accessType={accessType}
-        />
-
+    <AppLayout
+      activeId="tickets"
+      userName={userName}
+      accessType={accessType}
+      styles={styles}
+      content={(
         <main className={styles.content}>
           
           <PageSubheader
@@ -253,25 +231,25 @@ export default function Tickets() {
                   ) : (
                     ticketsFiltrados.map((ticket) => (
                       <tr key={ticket.id} className={styles.tableRow}>
-                        <td className={styles.ticketCode}>{ticket.code}</td>
-                        <td className={styles.tableCell}>{ticket.assunto}</td>
-                        <td className={styles.tableCell}>{ticket.solicitacao}</td>
-                        <td className={styles.tableCell}>
+                        <td className={styles.ticketCode} data-label="ID">{ticket.code}</td>
+                        <td className={styles.tableCell} data-label="Assunto">{ticket.assunto}</td>
+                        <td className={styles.tableCell} data-label="Solicitação">{ticket.solicitacao}</td>
+                        <td className={styles.tableCell} data-label="Categoria">
                           <span className={styles.categoryBadge}>
                             {ticket.categoria}
                           </span>
                         </td>
-                        <td className={styles.tableCell}>
+                        <td className={styles.tableCell} data-label="Situação">
                           <span className={`${styles.statusBadge} ${ticket.situacao === 'Em aberto'
                             ? styles.statusOpen
                             : ticket.situacao === 'Em andamento' ? styles.statusInProgress : styles.statusResolved}`}>
                             {ticket.situacao}
                           </span>
                         </td>
-                        <td className={styles.tableCell}>
+                        <td className={styles.tableCell} data-label="Data de abertura">
                           {new Date(ticket.created_at).toLocaleDateString('pt-BR')}
                         </td>
-                        <td className={styles.tableActionCell}>
+                        <td className={styles.tableActionCell} data-label="Ações">
                           <button
                             onClick={() => setSelectedTicket(ticket)}
                             title={canManage ? 'Editar/Atender Chamado' : 'Ver chamado'}
@@ -288,7 +266,8 @@ export default function Tickets() {
             </div>
           </div>
         </main>
-      </div>
+      )}
+    >
 
       {isNewTicketModalOpen && (
         <div className={styles.overlayLayout}>
@@ -463,6 +442,6 @@ export default function Tickets() {
         </div>
       )}
 
-    </div>
+    </AppLayout>
   )
 }

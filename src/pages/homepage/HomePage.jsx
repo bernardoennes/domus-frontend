@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bell, Ticket } from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
-import Header from '../../components/Header/Header.jsx'
+import AppLayout from '../../components/AppLayout/AppLayout.jsx'
 import MonthlyCalendar from '../../components/MonthlyCalendar/MonthlyCalendar.jsx'
-import Sidebar from '../../components/Sidebar/Sidebar.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import useCommonAreas from '../../hooks/useCommonAreas.js'
 import useAnnouncements from '../../hooks/useAnnouncements.js'
@@ -19,7 +18,6 @@ export default function HomePage() {
   const { user, membership } = useAuth()
   const organisationId = membership?.organisation_id
   const announcementState = useAnnouncements(organisationId)
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false)
   const [activePanel, setActivePanel] = useState(0)
   const dashboardRef = useRef(null)
   const [reservationState, setReservationState] = useState({ requestKey: '', reservations: [], error: '' })
@@ -29,7 +27,6 @@ export default function HomePage() {
   const areas = useMemo(() => getNumberedAreas(commonAreas.areas), [commonAreas.areas])
   const requestKey = `${organisationId ?? ''}:${areas.map((area) => area.id).join(',')}:${reservationRequestId}`
 
-  const overlayClass = isSidebarExpanded ? ` ${styles.overlayVisible}` : ''
   const userName = user?.name ?? 'Morador'
   const greetingName = userName.trim().split(/\s+/)[0] || 'Morador'
   const reservations = useMemo(() => (
@@ -153,33 +150,12 @@ export default function HomePage() {
   }
 
   return (
-    <div className={styles.pageShell}>
-      <Header
-        userName={userName}
-        accessType={membership?.access_type ?? 'Não definido'}
-        navigationExpanded={isSidebarExpanded}
-        onNavigationToggle={setIsSidebarExpanded}
-      />
-
-      <div className={styles.pageBody}>
-        <button
-          type="button"
-          className={`${styles.pageOverlay}${overlayClass}`}
-          aria-label="Fechar navegação"
-          aria-hidden={!isSidebarExpanded}
-          tabIndex={isSidebarExpanded ? 0 : -1}
-          onClick={() => setIsSidebarExpanded(false)}
-        />
-
-        <Sidebar
-          expanded={isSidebarExpanded}
-          onExpand={() => setIsSidebarExpanded(true)}
-          onCollapse={() => setIsSidebarExpanded(false)}
-          activeId="home"
-          userName={userName}
-          accessType={membership?.access_type ?? 'Não definido'}
-        />
-
+    <AppLayout
+      activeId="home"
+      userName={userName}
+      accessType={membership?.access_type ?? 'Não definido'}
+      styles={styles}
+      content={(
         <main className={styles.homeContent}>
           <div className={styles.welcomeBlock}>
             <h1>Olá, {greetingName}!</h1>
@@ -285,7 +261,7 @@ export default function HomePage() {
             </section>
           </section>
         </main>
-      </div>
-    </div>
+      )}
+    />
   )
 }
