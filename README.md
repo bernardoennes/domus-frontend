@@ -7,14 +7,6 @@
   **O seu condomínio na palma da sua mão**
 
   Plataforma web para comunicação, organização e gestão de condomínios.
-
-  [Visitar projeto](#-como-executar) · [Funcionalidades](#-funcionalidades) · [Tecnologias](#-tecnologias) · [Documentação](#-links-do-projeto)
-
-  ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
-  ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-ESM-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-  ![LocalStorage](https://img.shields.io/badge/Storage-LocalStorage-1E4736?style=for-the-badge)
-
 </div>
 
 ---
@@ -27,15 +19,15 @@ Desenvolvido como parte do curso de **Análise e Desenvolvimento de Sistemas da 
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="33%" valign="center">
       <h3>Comunicação centralizada</h3>
       Publicação de avisos, comentários e respostas para manter todos informados.
     </td>
-    <td width="33%" valign="top">
+    <td width="33%" valign="center">
       <h3>Gestão do condomínio</h3>
       Administração de moradores, funcionários e áreas comuns em um só lugar.
     </td>
-    <td width="33%" valign="top">
+    <td width="33%" valign="center">
       <h3>Acesso organizado</h3>
       Login por CPF, primeiro acesso e páginas internas protegidas por autenticação.
     </td>
@@ -55,22 +47,6 @@ Desenvolvido como parte do curso de **Análise e Desenvolvimento de Sistemas da 
 | **Configurações** | Áreas comuns, moradores e funcionários |
 | **Conta** | Cadastro do síndico, primeiro acesso e login por CPF |
 | **Experiência** | Interface responsiva e suporte a tema claro e escuro |
-
----
-
-## Tecnologias
-
-| Categoria | Tecnologia |
-| --- | --- |
-| Interface | React 19 |
-| Build e desenvolvimento | Vite 8 |
-| Navegação | React Router 7 |
-| Linguagem | JavaScript ES Modules |
-| Estilização | CSS Modules |
-| Ícones | Phosphor Icons |
-| Notificações | React Toastify |
-| Animações | ScrollReveal |
-| Dados desta versão | LocalStorage do navegador |
 
 ---
 
@@ -104,8 +80,8 @@ http://localhost:5173
 6. Depois, use CPF e senha para entrar no sistema.
 
 > [!NOTE]
-> O cadastro inicial do administrador fica disponível apenas enquanto não houver uma conta configurada.
 
+> O cadastro inicial do administrador fica disponível apenas enquanto não houver uma conta configurada.
 ---
 
 ## Scripts disponíveis
@@ -136,17 +112,17 @@ src/
 ├── lib/              # Banco local e utilitários principais
 ├── pages/            # Páginas da aplicação
 ├── routes/           # Configuração de rotas
-├── services/         # Serviços de dados
+├── services/         # Serviços de dados (Pre-Implementação para o futuro MVP Backend)
 └── utils/            # Funções auxiliares
 ```
 
 ---
 
-## Armazenamento de dados
+## Como são armazenados os "dados"
 
 Nesta versão, os dados são mantidos no **LocalStorage** do navegador. Os registros ficam associados ao navegador e ao dispositivo utilizados.
 
-Não há sincronização entre dispositivos nem backend configurado. Limpar os dados do navegador pode remover cadastros, avisos, reservas e chamados armazenados.
+Não há sincronização entre dispositivos nem backend configurado. Limpar os dados do navegador pode remover cadastros, avisos, reservas e chamados armazenados. Durante o MVP Backend no periodo 2027.2 do curso de ADS, será desenvolvido uma API dedicada a essa aplicação
 
 ---
 
@@ -159,7 +135,5 @@ Não há sincronização entre dispositivos nem backend configurado. Limpar os d
 ---
 
 <div align="center">
-
-Desenvolvido com dedicação pela equipe Domus · UNIFESO · 2026
-
+Desenvolvido com dedicação por: Bernardo Ennes, Arthur Tayt-Sohn, Fabricia Laricchia, Jeferson Siqueira
 </div>
