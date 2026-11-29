@@ -80,7 +80,6 @@ http://localhost:5173
 6. Depois, use CPF e senha para entrar no sistema.
 
 > [!NOTE]
-
 > O cadastro inicial do administrador fica disponível apenas enquanto não houver uma conta configurada.
 ---
 
@@ -92,13 +91,6 @@ http://localhost:5173
 | `npm run build` | Gera o build de produção em `dist/` |
 | `npm run preview` | Serve o build localmente |
 | `npm run lint` | Executa o Oxlint no projeto |
-
-Para uma validação rápida antes de entregar ou publicar:
-
-```bash
-npm run lint
-npm run build
-```
 
 ---
 
