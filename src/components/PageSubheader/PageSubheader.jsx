@@ -5,7 +5,7 @@ import styles from './PageSubheader.module.css'
 export default function PageSubheader({
   title,
   subtitle,
-  backTo = '/',
+  backTo = '/home',
   backLabel = 'Voltar para a home',
   className = '',
 }) {

@@ -10,6 +10,19 @@
   border-radius: 12px;
   background: var(--surface-raised);
   box-shadow: 0 3px 12px rgba(36, 62, 49, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.calendarPanel:hover {
+  border-color: var(--selection-border);
+  box-shadow: 0 8px 22px rgba(36, 62, 49, 0.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .calendarPanel:hover {
+    transform: none;
+  }
 }
 
 .loadingOverlay {

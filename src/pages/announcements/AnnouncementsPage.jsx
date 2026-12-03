@@ -588,7 +588,7 @@ export default function AnnouncementsPage() {
               className={styles.pageSubheader}
               title="Avisos do condomínio"
               subtitle="Comunicados e informações importantes para os moradores."
-              backTo="/"
+              backTo="/home"
               backLabel="Voltar para Home"
             />
           )}
