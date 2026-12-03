@@ -199,12 +199,12 @@
 .heroText h1 {
   line-height: 2;
   margin: 24px 0;
-  font-size: 100px;
+  font-size: calc(100px * var(--text-scale));
   text-align: center;
 }
 
 .heroText h2 {
-  font-size: 25px;
+  font-size: calc(25px * var(--text-scale));
   text-align: center;
 }
 
@@ -224,7 +224,7 @@
   transition: 0.5s;
   cursor: pointer;
   padding: 0 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: clip;
@@ -405,7 +405,7 @@
   width: 100%;
   padding: 20px 0;
   text-align: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   color: #6b7280;
   border-top: 1px solid #e5e7eb;
   background: rgba(17, 26, 22, 0.25);
@@ -416,7 +416,7 @@
   .landing input,
   .landing select,
   .landing textarea {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale));
   }
 
   .hero > .interface {
@@ -479,7 +479,7 @@
     background: transparent;
     border: none;
     color: #fff;
-    font-size: 28px;
+    font-size: calc(28px * var(--text-scale));
     cursor: pointer;
   }
 
@@ -507,7 +507,7 @@
     width: 100%;
     color: #fff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale));
     padding: 18px 28px;
     border: none;
     background: transparent;

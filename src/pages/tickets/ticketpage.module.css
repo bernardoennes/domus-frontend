@@ -150,7 +150,7 @@
   border: 1px solid var(--input-border);
   background-color: var(--input-bg);
   color: var(--text-primary);
-  font-size: var(--control-font-size, 13px);
+  font-size: var(--control-font-size, calc(13px * var(--text-scale)));
 }
 
 .searchButton {
@@ -160,7 +160,7 @@
   border: 1px solid var(--border-strong);
   background-color: var(--surface-raised);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 500;
   cursor: pointer;
   display: inline-flex;
@@ -175,7 +175,7 @@
   border: none;
   background-color: var(--primary-action-bg);
   color: var(--primary-action-text);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -202,13 +202,13 @@
   min-width: 760px;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 
 .tableHeading {
   border-bottom: 1px solid var(--border-color);
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: bold;
 }
 
@@ -230,7 +230,7 @@
 .categoryBadge {
   padding: 3px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   background-color: var(--surface-muted);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
@@ -239,7 +239,7 @@
 .statusBadge {
   padding: 3px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 600;
 }
 
@@ -306,7 +306,7 @@
 }
 
 .newDialogTitle {
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
   font-weight: bold;
   margin: 0 0 4px 0;
   color: var(--text-primary);
@@ -316,7 +316,7 @@
 .newDialogSubtitle {
   margin: 0;
   padding: 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -324,7 +324,7 @@
 .newDialogClose {
   background: none;
   border: none;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
   line-height: 1;
   color: var(--text-muted);
   cursor: pointer;
@@ -347,7 +347,7 @@
 }
 
 .formTitle {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: bold;
   margin: 0;
   color: var(--text-primary);
@@ -373,7 +373,7 @@
   border: 1px solid var(--input-border);
   background-color: var(--input-bg);
   color: var(--text-primary);
-  font-size: var(--control-font-size, 13px);
+  font-size: var(--control-font-size, calc(13px * var(--text-scale)));
 }
 
 .textArea {
@@ -383,20 +383,20 @@
   border: 1px solid var(--input-border);
   background-color: var(--input-bg);
   color: var(--text-primary);
-  font-size: var(--control-font-size, 13px);
+  font-size: var(--control-font-size, calc(13px * var(--text-scale)));
   resize: vertical;
 }
 
 .fieldLabel {
   display: block;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 600;
   margin-bottom: 6px;
   color: var(--text-primary);
 }
 
 .formHint {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--text-muted);
 }
 
@@ -412,7 +412,7 @@
 }
 
 .formFooterHint {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--text-muted);
   flex: 1 1 200px;
 }
@@ -431,7 +431,7 @@
   border: 1px solid var(--border-color);
   background-color: transparent;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 500;
   cursor: pointer;
 }
@@ -443,7 +443,7 @@
   border: none;
   background-color: var(--primary-action-bg);
   color: var(--primary-action-text);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 600;
   cursor: pointer;
 }
@@ -484,7 +484,7 @@
 }
 
 .detailsTitle {
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
   font-weight: bold;
   margin: 0;
   color: var(--text-primary);
@@ -494,7 +494,7 @@
 .detailsClose {
   background: none;
   border: none;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
   line-height: 1;
   color: var(--text-muted);
   cursor: pointer;
@@ -503,13 +503,13 @@
 }
 
 .detailsLine {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   margin: 4px 0;
   color: var(--text-primary);
 }
 
 .detailsCategory {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   margin: 4px 0 12px 0;
   color: var(--text-primary);
 }
@@ -518,7 +518,7 @@
   background-color: var(--surface-inset);
   padding: 12px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   margin-bottom: 16px;
   border: 1px solid var(--border-color);
 }
@@ -533,7 +533,7 @@
 }
 
 .statusLabel {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: bold;
   color: var(--text-primary);
 }
@@ -555,7 +555,7 @@
   border: 1px solid var(--border-color);
   background-color: transparent;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 500;
   cursor: pointer;
 }
@@ -666,7 +666,7 @@
   .tableActionCell::before {
     content: attr(data-label);
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale));
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -749,7 +749,7 @@
   .searchInput,
   .textInput,
   .textArea {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale));
   }
 }
 

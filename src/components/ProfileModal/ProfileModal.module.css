@@ -54,7 +54,7 @@
 
 .headerSummary span {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .actionButton,
@@ -67,7 +67,7 @@
   border-radius: 10px;
   cursor: pointer;
   text-align: left;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 

@@ -72,7 +72,7 @@ html:has(.landing-page) {
     gap: 28px;
     bottom: -20px;
     opacity: 0;
-    font-size: 4vh;
+    font-size: calc(4vh * var(--text-scale));
     line-height: 1;
 }
 
@@ -228,12 +228,12 @@ main .txt-hero {
 
 main .txt-hero h1 {
   line-height: 2.0;
-  font-size: 100px;
+  font-size: calc(100px * var(--text-scale));
   text-align: center ;
 }
 
 main .txt-hero h2 {
-  font-size: 25px;
+  font-size: calc(25px * var(--text-scale));
   text-align: center;
 }
 
@@ -420,7 +420,7 @@ main .txt-beneficios h1 {
   width: 100%;
   padding: 20px 0;
   text-align: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   color: var(--footer);
   border-top: 1px solid var(--footerborder);
 }
@@ -438,7 +438,7 @@ main .txt-beneficios h1 {
   input,
   select,
   textarea {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale));
   }
 
   .hero > .interface {
@@ -503,7 +503,7 @@ main .txt-beneficios h1 {
     background: transparent;
     border: none;
     color: #ffffff;
-    font-size: 28px;
+    font-size: calc(28px * var(--text-scale));
     cursor: pointer;
   }
 
@@ -529,7 +529,7 @@ main .txt-beneficios h1 {
     background: transparent;
     border: none;
     color: #ffffff;
-    font-size: 24px;
+    font-size: calc(24px * var(--text-scale));
     padding: 20px 25px;
     cursor: pointer;
   }
@@ -545,7 +545,7 @@ main .txt-beneficios h1 {
     display: block;
     color: #ffffff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale));
     padding: 18px 28px;
     transition: background 0.2s;
   }
@@ -561,7 +561,7 @@ main .txt-beneficios h1 {
     color: #ffffff;
     background: transparent;
     text-decoration: none;
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale));
     padding: 18px 28px;
     text-align: right;
     cursor: pointer;

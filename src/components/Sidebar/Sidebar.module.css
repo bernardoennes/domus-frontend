@@ -56,13 +56,13 @@
 }
 
 .accountSummary strong {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 650;
 }
 
 .accountSummary span {
   color: rgba(255, 255, 255, 0.72);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 
 .accountActions {

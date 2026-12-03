@@ -22,7 +22,7 @@
 .copy h1 {
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(23px, 2.5vw, 32px);
+  font-size: clamp(calc(23px * var(--text-scale)), calc(2.5vw * var(--text-scale)), calc(32px * var(--text-scale)));
   font-weight: 800;
   line-height: 1.1;
 }
@@ -30,7 +30,7 @@
 .copy p {
   margin: 7px 0 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 
 .backButton {
@@ -45,7 +45,7 @@
   border-radius: 9px;
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -75,6 +75,6 @@
 
 @media (max-width: 520px) {
   .copy h1 {
-    font-size: 28px;
+    font-size: calc(28px * var(--text-scale));
   }
 }

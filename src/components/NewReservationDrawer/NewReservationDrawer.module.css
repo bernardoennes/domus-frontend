@@ -37,13 +37,13 @@
 .drawerHeader h2 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 21px;
+  font-size: calc(21px * var(--text-scale));
 }
 
 .drawerHeader p {
   margin: 6px 0 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.5;
 }
 
@@ -82,7 +82,7 @@
   gap: 7px;
   min-width: 0;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 650;
 }
 
@@ -136,7 +136,7 @@
 
 .field small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 400;
 }
 
@@ -150,7 +150,7 @@
   border-radius: 9px;
   background: var(--selection-bg);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 650;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
@@ -176,7 +176,7 @@
 .unavailableMessage {
   min-height: 16px;
   margin: -5px 0 0;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.45;
 }
 
@@ -198,7 +198,7 @@
   border-radius: 9px;
   background: var(--nav-card-active);
   color: #fff;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 700;
   cursor: pointer;
   transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
@@ -229,7 +229,7 @@
   display: grid;
   gap: 12px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.5;
 }
 

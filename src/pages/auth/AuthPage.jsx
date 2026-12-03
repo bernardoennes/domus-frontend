@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { Moon, Sun } from '@phosphor-icons/react'
 import AuthForm from '../../components/auth/AuthForm/AuthForm.jsx'
 import Aurora from '../../components/Aurora/Aurora.jsx'
-import { useTheme } from '../../context/ThemeContext.jsx'
+import { useTheme } from '../../context/useTheme.js'
 import styles from './AuthPage.module.css'
 
 const motionQuery = '(prefers-reduced-motion: reduce)'

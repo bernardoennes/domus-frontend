@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, House, List, Moon, Sun, UserCircle, X } from '@phosphor-icons/react'
 import ProfileModal from '../ProfileModal/ProfileModal.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
-import { useTheme } from '../../context/ThemeContext.jsx'
+import { useTheme } from '../../context/useTheme.js'
 import styles from './Header.module.css'
 
 export default function Header({

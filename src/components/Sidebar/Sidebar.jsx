@@ -2,7 +2,7 @@ import ToolCard from '../ToolCard/ToolCard.jsx'
 import { DoorOpen, Moon, Sun, UserCircle } from '@phosphor-icons/react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
-import { useTheme } from '../../context/ThemeContext.jsx'
+import { useTheme } from '../../context/useTheme.js'
 import styles from './Sidebar.module.css'
 
 const navItems = [

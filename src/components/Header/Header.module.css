@@ -32,14 +32,14 @@
 
 .brandBlock strong {
   display: block;
-  font-size: 19px;
+  font-size: calc(19px * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.3px;
 }
 
 .brandBlock span {
   display: block;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   color: var(--header-muted);
 }
 
@@ -123,7 +123,7 @@
   }
 
   .brandBlock strong {
-    font-size: 17px;
+    font-size: calc(17px * var(--text-scale));
   }
 
   .brandIcon {

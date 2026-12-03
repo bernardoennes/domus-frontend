@@ -16,14 +16,14 @@
 
 .pageHeading h1 {
   margin: 0;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(calc(22px * var(--text-scale)), calc(2vw * var(--text-scale)), calc(28px * var(--text-scale)));
   line-height: 1.2;
 }
 
 .pageHeading p {
   margin: 5px 0 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 
 .primaryButton {
@@ -37,7 +37,7 @@
   border-radius: 7px;
   background: var(--primary-action-bg);
   color: var(--primary-action-text);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 600;
   cursor: pointer;
   transition: background-color 160ms ease;
@@ -63,7 +63,7 @@
   margin: 0 0 13px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border-color);
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 
 .formGrid {
@@ -77,7 +77,7 @@
   gap: 6px;
   min-width: 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .field span small {
@@ -106,7 +106,7 @@
 .weekdayField legend {
   margin-bottom: 6px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .weekdayOptions {
@@ -135,7 +135,7 @@
   border-radius: 7px;
   background: linear-gradient(#366b56, #366b56) left / 0% 100% no-repeat var(--input-bg);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 500;
   transition: background-size 220ms ease, color 180ms ease, border-color 180ms ease;
 }
@@ -233,12 +233,12 @@
 
 .listItem {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .areaName {
   min-width: 0;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
   line-height: 1.25;
 }
 
@@ -299,7 +299,7 @@
 .editNote {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .listItem strong {
@@ -332,7 +332,7 @@
   align-items: center;
   gap: 6px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.2;
 }
 
@@ -358,7 +358,7 @@
   border-radius: 7px;
   background: #366b56;
   color: #ffffff;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
 }
 
@@ -372,13 +372,13 @@
   border-radius: 50%;
   background: #366b56;
   color: #ffffff;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
 }
 
 .areaDetail > span:last-child {
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   font-weight: 600;
   line-height: 1.2;
 }
@@ -415,7 +415,7 @@
   padding: 14px;
   border-radius: 8px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .emptyState {

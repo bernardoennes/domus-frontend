@@ -30,7 +30,7 @@
 .groupLabel {
   margin: 0 8px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -55,7 +55,7 @@
   color: var(--text-secondary);
   text-align: left;
   cursor: pointer;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 

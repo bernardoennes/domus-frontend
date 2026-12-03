@@ -1,4 +1,4 @@
-import { Buildings, IdentificationBadge, UserCircle, UsersThree } from '@phosphor-icons/react'
+import { Buildings, IdentificationBadge, SlidersHorizontal, UserCircle, UsersThree } from '@phosphor-icons/react'
 import Header from '../../components/Header/Header.jsx'
 import BrickLoader from '../../components/BrickLoader/BrickLoader.jsx'
 import SettingsSidebar from '../../components/settings/SettingsSidebar/SettingsSidebar.jsx'
@@ -6,12 +6,14 @@ import AccountSection from '../../components/settings/AccountSection/AccountSect
 import CommonAreasSection from '../../components/settings/CommonAreasSection/CommonAreasSection.jsx'
 import ResidentsSection from '../../components/settings/ResidentsSection/ResidentsSection.jsx'
 import EmployeesSection from '../../components/settings/EmployeesSection/EmployeesSection.jsx'
+import PreferencesSection from '../../components/settings/PreferencesSection/PreferencesSection.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useSettingsPageState } from './hooks/useSettingsPageState.js'
 import styles from './SettingsPage.module.css'
 
 const sectionDefinitions = [
   { id: 'account', label: 'Minha conta', group: 'settings', icon: UserCircle },
+  { id: 'preferences', label: 'Preferências', group: 'settings', icon: SlidersHorizontal },
   { id: 'areas', label: 'Áreas comuns', group: 'management', icon: Buildings },
   { id: 'residents', label: 'Moradores', group: 'management', icon: UsersThree },
     { id: 'employees', label: 'Funcionários', group: 'management', icon: IdentificationBadge },
@@ -53,10 +55,12 @@ export default function SettingsPage() {
 
   const visibleSections = canManage
     ? sectionDefinitions
-    : sectionDefinitions.filter((section) => section.id === 'account')
+    : sectionDefinitions.filter((section) => ['account', 'preferences'].includes(section.id))
 
   const renderSelectedSection = () => {
     switch (activeSection) {
+      case 'preferences':
+        return <PreferencesSection />
       case 'areas':
         return (
           <CommonAreasSection

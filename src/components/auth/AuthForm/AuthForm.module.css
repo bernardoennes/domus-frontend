@@ -11,7 +11,7 @@
 
 .authCard h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: calc(30px * var(--text-scale));
 }
 
 .authCard > p {
@@ -31,7 +31,7 @@
 }
 
 .nameField label {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   color: var(--text-secondary);
 }
 
@@ -57,7 +57,7 @@
   padding: 0 15px;
   border: 1px solid transparent;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 700;
   background: var(--primary-action-bg);
   color: var(--primary-action-text);
@@ -83,7 +83,7 @@
   background: transparent;
   border: 0;
   color: var(--accent-soft-text);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   cursor: pointer;
   min-height: 40px;
   padding: 6px 0;
@@ -121,11 +121,11 @@
   }
 
   .authCard h1 {
-    font-size: clamp(24px, 7vw, 30px);
+    font-size: clamp(calc(24px * var(--text-scale)), calc(7vw * var(--text-scale)), calc(30px * var(--text-scale)));
   }
 
   .form input {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale));
   }
 }
 

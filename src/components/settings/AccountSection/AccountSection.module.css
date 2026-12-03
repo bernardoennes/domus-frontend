@@ -10,7 +10,7 @@
 
 .pageHeading h1 {
   margin: 0;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(calc(22px * var(--text-scale)), calc(2vw * var(--text-scale)), calc(28px * var(--text-scale)));
   line-height: 1.2;
 }
 
@@ -18,7 +18,7 @@
 .securityHeading p {
   margin: 5px 0 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 
 .profileCard,
@@ -49,7 +49,7 @@
   gap: 4px 12px;
   margin-top: 5px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .profileDetails strong {
@@ -66,14 +66,14 @@
   border-radius: 50%;
   background: var(--accent-soft-bg);
   color: var(--accent-soft-text);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 700;
 }
 
 .profileSummary h2 {
   margin: 0;
   overflow: hidden;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -128,7 +128,7 @@
   display: grid;
   gap: 6px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .securityCard {
@@ -144,7 +144,7 @@
 
 .securityHeading h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 
 .securityIcon {
@@ -175,12 +175,12 @@
   gap: 6px;
   min-width: 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .requirements {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .requirements > div {
@@ -249,7 +249,7 @@
   border-radius: 7px;
   background: var(--primary-action-bg);
   color: var(--primary-action-text);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 600;
   cursor: pointer;
   transition: background-color 160ms ease;

@@ -4,7 +4,7 @@
 }
 
 .fieldWrapper label {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   color: var(--text-secondary);
 }
 
@@ -43,7 +43,7 @@
 .statusText {
   position: absolute;
   right: 12px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--text-muted);
 }
 
@@ -63,7 +63,7 @@
 
 .fieldMessageError {
   color: var(--error-text);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .settingsFieldWrapper {

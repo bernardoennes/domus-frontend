@@ -32,13 +32,13 @@
 .dialog h2 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
 }
 
 .dialog p {
   margin: 10px 0 20px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.6;
 }
 
@@ -59,7 +59,7 @@
   background: var(--surface);
   color: var(--text-primary);
   font: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;

@@ -26,7 +26,7 @@
   padding: 5px 6px;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.2;
   pointer-events: none;
 }
@@ -49,7 +49,7 @@
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: var(--booking-area-font-size, 10px);
+  font-size: calc(var(--booking-area-font-size, 10px) * var(--text-scale));
   font-weight: 700;
   line-height: 1.25;
   text-overflow: clip;
@@ -67,7 +67,7 @@
   padding-top: 3px;
   padding-right: 27px;
   border-top: 1px solid currentColor;
-  font-size: var(--booking-detail-font-size, 9px);
+  font-size: calc(var(--booking-detail-font-size, 9px) * var(--text-scale));
   line-height: 1.2;
   text-overflow: clip;
   white-space: normal;
@@ -101,7 +101,7 @@
   background: var(--surface-raised);
   color: var(--text-primary);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 800;
   line-height: 1;
   cursor: pointer;

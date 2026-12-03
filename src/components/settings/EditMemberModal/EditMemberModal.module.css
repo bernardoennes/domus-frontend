@@ -28,7 +28,7 @@
 .subtitle {
   margin: 4px 0 16px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
 }
 
 .fields {
